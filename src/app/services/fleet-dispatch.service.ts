@@ -44,4 +44,11 @@ export class FleetDispatchService {
     );
     this.errorMessage.set(null);
   }
+
+  // retire un colis de son véhicule (vehicleId remis à null)
+  unassignParcel(parcelId: string): void {
+    this.parcels.update((list) =>
+      list.map((p) => (p.id === parcelId ? { ...p, vehicleId: null } : p)),
+    );
+  }
 }
